@@ -1,0 +1,46 @@
+[
+  {
+    "id": "zeroday",
+    "cat": "adv",
+    "name": "Zero-Day Exploit",
+    "diff": "critical",
+    "summary": "Exploiting an unknown vulnerability with no available patch.",
+    "content": "<h2>Zero-Day Exploit</h2><p>Exploit for a vulnerability unknown to the vendor. No patch exists.</p><h2>Notable</h2><ul><li>EternalBlue (NSA leak, 2017)</li><li>ProxyLogon (Exchange, 2021)</li><li>Log4Shell (Log4j, CVSS 10.0)</li><li>Follina (Office MSDT, 2022)</li></ul><h2>Discovery</h2><ol><li>Code review / binary diffing</li><li>Fuzzing (AFL, libFuzzer)</li><li>Patch diffing</li></ol>",
+    "slug": "zero-day-exploit",
+    "category": "adv",
+    "severity": "Medium"
+  },
+  {
+    "id": "driveby",
+    "cat": "adv",
+    "name": "Drive-by Download",
+    "diff": "medium",
+    "summary": "Automatic malware download when visiting a compromised web page.",
+    "content": "<h2>Drive-by Download</h2><p>Automatic malware download when visiting a compromised page. No user interaction needed.</p><h2>Kill Chain</h2><ol><li>Compromise legitimate website</li><li>Inject malicious script/iframe</li><li>Victim visits</li><li>Browser exploit downloads malware</li></ol>",
+    "slug": "drive-by-download",
+    "category": "adv",
+    "severity": "Medium"
+  },
+  {
+    "id": "wateringhole",
+    "cat": "adv",
+    "name": "Watering Hole Attack",
+    "diff": "hard",
+    "summary": "Compromising websites frequently visited by target group.",
+    "content": "<h2>Watering Hole Attack</h2><p>Compromising websites that a specific target group frequently visits.</p><h2>Process</h2><ol><li>Identify target group websites</li><li>Compromise those sites</li><li>Inject malicious code</li><li>When targets visit, deploy backdoor</li></ol>",
+    "slug": "watering-hole-attack",
+    "category": "adv",
+    "severity": "Medium"
+  },
+  {
+    "id": "supplychain",
+    "cat": "adv",
+    "name": "Supply Chain Attack",
+    "diff": "critical",
+    "summary": "Compromising trusted software/hardware supply chains.",
+    "content": "<h2>Supply Chain Attack</h2><p>Compromising targets by infiltrating software/hardware supply chains.</p><h2>Examples</h2><ul><li>SolarWinds (2020) - 18000+ orgs</li><li>XZ Utils (2024) - SSH backdoor (CVE-2024-3094)</li><li>Codecov (2021) - Bash Uploader</li></ul>",
+    "slug": "supply-chain-attack",
+    "category": "adv",
+    "severity": "Medium"
+  }
+]

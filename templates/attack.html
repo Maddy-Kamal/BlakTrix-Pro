@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BlakTrix Pro v3 - {{ tech.get('name','Attack') }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+<div class="nav-brand">
+<h2>BlakTrix<span>Pro</span> v3</h2>
+</div>
+<div class="nav-links">
+<a href="{{ url_for('index') }}">Dashboard</a>
+<a href="{{ url_for('category_view', cat=tech.get('cat','')) }}">{{ tech.get('cat','').title() }}</a>
+<a href="{{ url_for('defense') }}">Defense</a>
+<a href="{{ url_for('logout') }}">Logout</a>
+</div>
+</nav>
+<div class="container">
+<div class="breadcrumb">
+<a href="{{ url_for('index') }}">Dashboard</a> / <a href="{{ url_for('category_view', cat=tech.get('cat','')) }}">{{ tech.get('cat','').title() }}</a> / <span>{{ tech.get('name','') }}</span>
+</div>
+<div class="attack-detail">
+<div class="attack-detail-header">
+<div>
+<h1>{{ tech.get('name','Attack Technique') }}</h1>
+<div class="attack-meta">
+{% if tech.get('diff') %}<span class="difficulty diff-{{ tech.get('diff','').lower() }}">{{ tech.get('diff') }}</span>{% endif %}
+{% if tech.get('severity') %}<span class="severity-badge sev-{{ tech.get('severity','').lower() }}">{{ tech.get('severity') }}</span>{% endif %}
+<span class="cat-badge">{{ tech.get('cat','').title() }}</span>
+</div>
+</div>
+<button class="btn btn-primary btn-run" data-id="{{ tech.get('id','') }}" data-cat="{{ tech.get('cat','') }}" onclick="runAttack(this)">Execute Simulation</button>
+</div>
+<div class="attack-content">
+{% if tech.get('summary') %}
+<div class="attack-section">
+<h3>Summary</h3>
+<p>{{ tech.get('summary','') }}</p>
+</div>
+{% endif %}
+{% if tech.get('content') %}
+<div class="attack-section">
+<h3>Technical Details</h3>
+<div class="tech-content">{{ tech.get('content','') }}</div>
+</div>
+{% endif %}
+</div>
+<div class="attack-params">
+<h3>Parameters</h3>
+<div class="params-form">
+<div class="form-group">
+<label for="param-target">Target</label>
+<input type="text" id="param-target" placeholder="Target URL/IP (e.g., http://example.com)" value="">
+</div>
+<div class="form-group">
+<label for="param-payload">Payload</label>
+<input type="text" id="param-payload" placeholder="Custom payload (optional)" value="">
+</div>
+</div>
+</div>
+<div class="output-section" id="output-section" style="display:none;">
+<h3>Simulation Results</h3>
+<pre id="output-display" class="output-display"></pre>
+</div>
+</div>
+</div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BlakTrix Pro v3 - {{ category|title }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+<div class="nav-brand">
+<h2>BlakTrix<span>Pro</span> v3</h2>
+</div>
+<div class="nav-links">
+<a href="{{ url_for('index') }}">Dashboard</a>
+<a href="{{ url_for('lab') }}">Lab</a>
+<a href="{{ url_for('defense') }}">Defense</a>
+<a href="{{ url_for('logout') }}">Logout</a>
+</div>
+</nav>
+<div class="container">
+<div class="breadcrumb">
+<a href="{{ url_for('index') }}">Dashboard</a> / <span>{{ category|title }}</span>
+</div>
+<div class="category-header">
+<h1>{{ category|title }} Attacks</h1>
+<p>{{ techs|length }} technique{{ 's' if techs|length != 1 else '' }} available</p>
+</div>
+<div class="attacks-grid">
+{% for tech in techs %}
+<a href="{{ url_for('attack_view', slug=tech.get('slug', tech.get('id',''))) }}" class="attack-card" data-id="{{ tech.get('id','') }}" data-cat="{{ category }}">
+<div class="attack-card-header">
+<h3>{{ tech.get('name','Unknown') }}</h3>
+{% if tech.get('diff') %}
+<span class="difficulty diff-{{ tech.get('diff','').lower() }}">{{ tech.get('diff','') }}</span>
+{% endif %}
+</div>
+<p class="attack-summary">{{ tech.get('summary','')[:200] }}</p>
+{% if tech.get('severity') %}
+<div class="attack-severity">
+<span class="severity-badge sev-{{ tech.get('severity','').lower() }}">{{ tech.get('severity','') }}</span>
+</div>
+{% endif %}
+</a>
+{% endfor %}
+</div>
+</div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

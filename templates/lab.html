@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BlakTrix Pro v3 - Lab</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+<div class="nav-brand">
+<h2>BlakTrix<span>Pro</span> v3</h2>
+</div>
+<div class="nav-links">
+<a href="{{ url_for('index') }}">Dashboard</a>
+<a href="{{ url_for('lab') }}" class="active">Lab</a>
+<a href="{{ url_for('defense') }}">Defense</a>
+<a href="{{ url_for('logout') }}">Logout</a>
+</div>
+</nav>
+<div class="container">
+<div class="welcome-section">
+<h1>Interactive Lab</h1>
+<p>Select a category and attack to run in the interactive lab environment. Configure parameters and execute simulations.</p>
+</div>
+<div class="lab-layout">
+<div class="lab-sidebar">
+<h3>Categories</h3>
+<div class="lab-cat-list">
+<a href="#" class="lab-cat-item active" data-cat="" onclick="loadCatTechs(this, '')">All</a>
+{% for cat in ['adv','codeex','cred','dos','exfil','file','malware','mobile','network','social','web','websec'] %}
+<a href="#" class="lab-cat-item" data-cat="{{ cat }}" onclick="loadCatTechs(this, '{{ cat }}')">{{ cat|title }}</a>
+{% endfor %}
+</div>
+</div>
+<div class="lab-main">
+<div class="lab-controls">
+<div class="form-group">
+<label for="lab-target">Target</label>
+<input type="text" id="lab-target" placeholder="Target URL/IP" value="">
+</div>
+<div class="form-group">
+<label for="lab-payload">Payload</label>
+<input type="text" id="lab-payload" placeholder="Custom payload" value="">
+</div>
+<div class="form-group">
+<label for="lab-techs">Attack</label>
+<select id="lab-techs">
+<option value="">-- Select an attack --</option>
+</select>
+</div>
+<button class="btn btn-primary" onclick="executeLab()">Execute</button>
+</div>
+<div class="lab-output">
+<h3>Output</h3>
+<pre id="lab-output-display" class="output-display">Select an attack and click Execute to see results.</pre>
+</div>
+</div>
+</div>
+</div>
+<script>
+const techMap = {};
+{% for cat in ['adv','codeex','cred','dos','exfil','file','malware','mobile','network','social','web','websec'] %}
+techMap['{{ cat }}'] = [];
+{% endfor %}
+{% for cat_name in ['adv','codeex','cred','dos','exfil','file','malware','mobile','network','social','web','websec'] %}
+{% set cat_techs = techs|selectattr('cat', 'equalto', cat_name)|list %}
+{% for t in cat_techs %}
+techMap['{{ cat_name }}'].push({id: '{{ t.get('id','') }}', name: '{{ t.get('name','')|e }}', cat: '{{ cat_name }}'});
+{% endfor %}
+{% endfor %}
+
+function loadCatTechs(el, cat) {
+    document.querySelectorAll('.lab-cat-item').forEach(function(e) { e.classList.remove('active'); });
+    if (el) el.classList.add('active');
+    var select = document.getElementById('lab-techs');
+    select.innerHTML = '<option value="">-- Select an attack --</option>';
+    var items = cat ? (techMap[cat] || []) : [];
+    if (!cat) {
+        for (var c in techMap) {
+            items = items.concat(techMap[c]);
+        }
+    }
+    items.forEach(function(t) {
+        var opt = document.createElement('option');
+        opt.value = t.id;
+        opt.textContent = '[' + t.cat + '] ' + t.name;
+        opt.dataset.cat = t.cat;
+        select.appendChild(opt);
+    });
+}
+
+function executeLab() {
+    var select = document.getElementById('lab-techs');
+    var opt = select.options[select.selectedIndex];
+    if (!opt || !opt.value) { alert('Select an attack first'); return; }
+    var cat = opt.dataset.cat || '';
+    var tid = opt.value;
+    var target = document.getElementById('lab-target').value;
+    var payload = document.getElementById('lab-payload').value;
+    var output = document.getElementById('lab-output-display');
+    output.textContent = 'Executing ' + cat + '/' + tid + '...\n';
+    fetch('{{ url_for('api_run') }}', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({cat: cat, id: tid, target: target, payload: payload})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data.success) {
+            output.textContent += JSON.stringify(data.data, null, 2);
+        } else {
+            output.textContent += 'Error: ' + (data.error || 'Unknown error');
+        }
+    })
+    .catch(function(err) {
+        output.textContent += 'Request failed: ' + err.message;
+    });
+}
+</script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

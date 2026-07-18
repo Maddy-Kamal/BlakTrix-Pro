@@ -1,0 +1,184 @@
+/* BlakTrix Pro v3 - Dark Theme */
+:root {
+    --bg-primary: #0a0e14;
+    --bg-secondary: #131820;
+    --bg-card: #1a2332;
+    --bg-hover: #1e2a3d;
+    --accent: #00ff88;
+    --accent-dim: #00cc6a;
+    --danger: #ff3355;
+    --warning: #ffaa00;
+    --info: #3399ff;
+    --text-primary: #e0e6f0;
+    --text-secondary: #8899aa;
+    --text-muted: #556677;
+    --border: #1e2a3d;
+    --shadow: rgba(0,255,136,0.08);
+    --radius: 8px;
+    --radius-lg: 12px;
+    --font: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: var(--font);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+a { color: var(--accent); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--accent-dim); }
+
+/* Login */
+.login-body {
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #0a0e14 0%, #131820 50%, #0a0e14 100%);
+}
+.login-container { width: 100%; max-width: 400px; padding: 20px; }
+.login-box {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 40px; box-shadow: 0 8px 32px var(--shadow);
+}
+.logo { text-align: center; margin-bottom: 30px; }
+.logo h1 { font-size: 28px; color: var(--text-primary); letter-spacing: -1px; }
+.logo h1 span { color: var(--accent); }
+.logo .subtitle { color: var(--text-secondary); font-size: 13px; margin-top: 5px; }
+.login-footer { text-align: center; margin-top: 25px; color: var(--text-muted); font-size: 12px; }
+
+/* Navbar */
+.navbar {
+    background: var(--bg-secondary); border-bottom: 1px solid var(--border);
+    padding: 0 30px; display: flex; align-items: center; justify-content: space-between;
+    height: 60px; position: sticky; top: 0; z-index: 100;
+}
+.nav-brand h2 { font-size: 18px; letter-spacing: -0.5px; }
+.nav-brand h2 span { color: var(--accent); }
+.nav-links { display: flex; gap: 5px; }
+.nav-links a {
+    padding: 8px 16px; color: var(--text-secondary); border-radius: var(--radius);
+    font-size: 14px; transition: all .2s;
+}
+.nav-links a:hover, .nav-links a.active {
+    color: var(--text-primary); background: var(--bg-hover);
+}
+
+/* Container */
+.container { max-width: 1400px; margin: 0 auto; padding: 30px; }
+
+/* Welcome */
+.welcome-section { margin-bottom: 35px; }
+.welcome-section h1 { font-size: 28px; margin-bottom: 8px; }
+.welcome-section p { color: var(--text-secondary); font-size: 15px; }
+
+/* Breadcrumb */
+.breadcrumb { margin-bottom: 20px; font-size: 13px; color: var(--text-muted); }
+.breadcrumb a { color: var(--text-secondary); }
+.breadcrumb a:hover { color: var(--accent); }
+
+/* Buttons */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 10px 22px; border: none; border-radius: var(--radius);
+    font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s;
+}
+.btn-primary { background: var(--accent); color: #0a0e14; }
+.btn-primary:hover { background: var(--accent-dim); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,255,136,0.25); }
+.btn-block { width: 100%; }
+.btn-run { padding: 12px 28px; font-size: 15px; }
+
+/* Forms */
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+.form-group input, .form-group select {
+    width: 100%; padding: 10px 14px; background: var(--bg-primary); border: 1px solid var(--border);
+    border-radius: var(--radius); color: var(--text-primary); font-size: 14px; font-family: var(--font);
+    transition: border .2s; outline: none;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,255,136,0.1); }
+.form-group input::placeholder { color: var(--text-muted); }
+
+/* Alert */
+.alert { padding: 10px 15px; border-radius: var(--radius); margin-bottom: 15px; font-size: 13px; }
+.alert-error { background: rgba(255,51,85,0.15); border: 1px solid rgba(255,51,85,0.3); color: var(--danger); }
+
+/* Categories Grid */
+.categories-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.category-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 24px; transition: all .3s; display: flex; flex-direction: column;
+}
+.category-card:hover {
+    border-color: var(--accent); transform: translateY(-3px);
+    box-shadow: 0 8px 25px var(--shadow);
+}
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.card-header h3 { font-size: 18px; text-transform: capitalize; }
+.count-badge {
+    background: var(--accent); color: #0a0e14; padding: 2px 10px; border-radius: 20px;
+    font-size: 12px; font-weight: 700;
+}
+.card-desc { color: var(--text-secondary); font-size: 13px; flex: 1; margin-bottom: 12px; }
+.card-footer { color: var(--text-muted); font-size: 12px; }
+
+/* Attacks Grid */
+.attacks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.attack-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; transition: all .2s;
+}
+.attack-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.attack-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.attack-card-header h3 { font-size: 15px; }
+.attack-summary { color: var(--text-secondary); font-size: 13px; margin-bottom: 10px; }
+.attack-severity { margin-top: auto; }
+
+/* Badges */
+.difficulty { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+.diff-easy { background: rgba(0,255,136,0.15); color: var(--accent); }
+.diff-medium { background: rgba(255,170,0,0.15); color: var(--warning); }
+.diff-hard { background: rgba(255,51,85,0.15); color: var(--danger); }
+
+.severity-badge { padding: 2px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.sev-critical { background: rgba(255,51,85,0.2); color: #ff3355; }
+.sev-high { background: rgba(255,68,68,0.15); color: #ff4444; }
+.sev-medium { background: rgba(255,170,0,0.15); color: var(--warning); }
+.sev-low { background: rgba(0,255,136,0.1); color: var(--accent); }
+.sev-info { background: rgba(51,153,255,0.1); color: var(--info); }
+
+.cat-badge { padding: 2px 8px; border-radius: 4px; font-size: 11px; background: var(--bg-hover); color: var(--text-secondary); }
+
+/* Category Header */
+.category-header { margin-bottom: 24px; }
+.category-header h1 { font-size: 26px; text-transform: capitalize; margin-bottom: 4px; }
+.category-header p { color: var(--text-secondary); font-size: 14px; }
+
+/* Attack Detail */
+.attack-detail-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 25px; gap: 20px;
+}
+.attack-detail-header h1 { font-size: 24px; margin-bottom: 8px; }
+.attack-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.attack-content { margin-bottom: 25px; }
+.attack-section { margin-bottom: 20px; }
+.attack-section h3 { font-size: 16px; color: var(--accent); margin-bottom: 10px; }
+.attack-section p { color: var(--text-secondary); font-size: 14px; line-height: 1.7; }
+.tech-content { color: var(--text-secondary); font-size: 14px; line-height: 1.7; white-space: pre-wrap; }
+
+/* Params */
+.attack-params { margin-bottom: 25px; }
+.attack-params h3 { font-size: 16px; margin-bottom: 12px; }
+.params-form { display: flex; gap: 15px; flex-wrap: wrap; }
+.params-form .form-group { flex: 1; min-width: 250px; }
+
+/* Output */
+.output-section { margin-top: 20px; }
+.output-section h3 { font-size: 16px; margin-bottom: 10px; }
+.output-display {
+    background: #0a0e14; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; font-family: var(--mono); font-size: 13px; line-height: 1.5;
+    color: var(--accent); min-height:

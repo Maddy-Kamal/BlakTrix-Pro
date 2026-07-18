@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BlakTrix Pro v3 - Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+<div class="nav-brand">
+<h2>BlakTrix<span>Pro</span> v3</h2>
+</div>
+<div class="nav-links">
+<a href="{{ url_for('index') }}" class="active">Dashboard</a>
+<a href="{{ url_for('lab') }}">Lab</a>
+<a href="{{ url_for('defense') }}">Defense</a>
+<a href="{{ url_for('logout') }}">Logout</a>
+</div>
+</nav>
+<div class="container">
+<div class="welcome-section">
+<h1>Penetration Testing Framework</h1>
+<p>66 attack techniques across 12 categories &mdash; Select a category to begin.</p>
+</div>
+<div class="categories-grid">
+{% for cat, tech_list in cats.items() %}
+<a href="{{ url_for('category_view', cat=cat) }}" class="category-card" data-cat="{{ cat }}">
+<div class="card-header">
+<h3>{{ cat|title }}</h3>
+<span class="count-badge">{{ tech_list|length }}</span>
+</div>
+<p class="card-desc">{{ tech_list[0].get('summary','')[:120] if tech_list else '' }}</p>
+<div class="card-footer">
+<span class="tech-preview">{{ tech_list[:3]|map(attribute='name')|join(', ') }}{{ ', ...' if tech_list|length > 3 else '' }}</span>
+</div>
+</a>
+{% endfor %}
+</div>
+</div>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

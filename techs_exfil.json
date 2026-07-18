@@ -1,0 +1,24 @@
+[
+  {
+    "id": "dataexfil",
+    "cat": "exfil",
+    "name": "Data Exfiltration",
+    "diff": "medium",
+    "summary": "Unauthorized transfer of data from compromised systems.",
+    "content": "<h2>Data Exfiltration</h2><p>Unauthorized transfer of sensitive data from a compromised system.</p><h2>Methods</h2><ul><li>DNS tunneling (dnscat2)</li><li>HTTP/S, FTP, email</li><li>ICMP tunnels</li><li>Steganography (hidden in images/video)</li><li>Cloud storage upload (Google Drive, S3)</li></ul>",
+    "slug": "data-exfiltration",
+    "category": "exfil",
+    "severity": "Medium"
+  },
+  {
+    "id": "insider",
+    "cat": "exfil",
+    "name": "Insider Attack",
+    "diff": "hard",
+    "summary": "Security threats originating from within the organization.",
+    "content": "<h2>Insider Attack</h2><p>Threats from within with authorized access. The hardest type to detect.</p><h2>Types</h2><ul><li>Malicious insider (disgruntled, financial)</li><li>Negligent insider (careless)</li><li>Compromised insider (stolen creds)</li></ul><h2>Defense</h2><ul><li>Least privilege</li><li>UEBA</li><li>DLP monitoring</li></ul>",
+    "slug": "insider-attack",
+    "category": "exfil",
+    "severity": "Medium"
+  }
+]

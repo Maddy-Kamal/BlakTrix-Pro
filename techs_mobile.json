@@ -1,0 +1,35 @@
+[
+  {
+    "id": "webcamhijack",
+    "cat": "mobile",
+    "name": "Webcam Hijacking",
+    "diff": "medium",
+    "summary": "Unauthorized access to webcam for surveillance.",
+    "content": "<h2>Webcam Hijacking (Camfecting)</h2><p>Unauthorized access to a victim's webcam to spy on them.</p><h2>Vectors</h2><ul><li>RATs with webcam capabilities</li><li>Browser-based camera access</li><li>Malicious app permissions</li></ul><h2>Defense</h2><ul><li>Cover webcam when not in use</li><li>Check indicator light</li><li>Review app permissions</li></ul>",
+    "slug": "webcam-hijacking",
+    "category": "mobile",
+    "severity": "Medium"
+  },
+  {
+    "id": "michijack",
+    "cat": "mobile",
+    "name": "Microphone Hijacking",
+    "diff": "medium",
+    "summary": "Covertly recording audio from compromised device.",
+    "content": "<h2>Microphone Hijacking</h2><p>Unauthorized activation of device microphone to capture audio.</p><h2>Indicators</h2><ul><li>Orange dot on iOS 15+</li><li>Increased data upload</li><li>Battery drain</li></ul>",
+    "slug": "microphone-hijacking",
+    "category": "mobile",
+    "severity": "Medium"
+  },
+  {
+    "id": "mobilecomp",
+    "cat": "mobile",
+    "name": "Mobile Device Compromise",
+    "diff": "hard",
+    "summary": "Full compromise of mobile devices (iOS, Android).",
+    "content": "<h2>Mobile Device Compromise</h2><p>Comprehensive compromise of mobile devices through exploits or malicious apps.</p><h2>Attack Vectors</h2><ul><li>Sideloaded apps</li><li>Zero-click exploits (Pegasus)</li><li>SIM swapping</li><li>Fake apps</li></ul><h2>Attack Surface</h2><p>SMS, calls, GPS, contacts, camera, mic, health data, 2FA codes</p>",
+    "slug": "mobile-device-compromise",
+    "category": "mobile",
+    "severity": "Medium"
+  }
+]

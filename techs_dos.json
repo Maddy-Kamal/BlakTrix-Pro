@@ -1,0 +1,24 @@
+[
+  {
+    "id": "dos",
+    "cat": "dos",
+    "name": "Denial-of-Service (DoS)",
+    "diff": "medium",
+    "summary": "Overwhelming a service to disrupt availability.",
+    "content": "<h2>DoS Attack</h2><p>Overwhelming target resources to make it unavailable.</p><h2>Tools</h2><div class=\"cmd\">slowloris -s 1000 -p 80 target.com<br>hping3 -S --flood -p 80 target.com<br>XML bomb (Billion Laughs attack)</div><h2>Defense</h2><ul><li>Rate limiting</li><li>WAF rules</li><li>Anycast CDN</li><li>DDoS mitigation services</li></ul>",
+    "slug": "denial-of-service-dos",
+    "category": "dos",
+    "severity": "Medium"
+  },
+  {
+    "id": "ddos",
+    "cat": "dos",
+    "name": "Distributed DDoS (DDoS)",
+    "diff": "hard",
+    "summary": "Overwhelming a target from multiple distributed sources.",
+    "content": "<h2>DDoS</h2><p>Multiple compromised systems coordinate to overwhelm a target.</p><h2>Amplification</h2><div class=\"cmd\">DNS: 60B -> 3500B<br>NTP monlist: ~100x<br>Memcached: up to 50000x</div><h2>Notable Attacks</h2><ul><li>2016: Mirai vs Dyn (1.2 Tbps)</li><li>2018: GitHub (1.35 Tbps)</li><li>2022: Cloudflare (2.5 Tbps)</li></ul>",
+    "slug": "distributed-ddos-ddos",
+    "category": "dos",
+    "severity": "Medium"
+  }
+]

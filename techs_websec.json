@@ -1,0 +1,57 @@
+[
+  {
+    "id": "clickjack",
+    "cat": "websec",
+    "name": "Clickjacking",
+    "diff": "medium",
+    "summary": "Tricking users into clicking hidden UI elements via transparent iframes.",
+    "content": "<h2>Clickjacking</h2><p>Tricking users into clicking hidden UI elements layered over decoy content.</p><div class=\"cmd\"><iframe src=\"https://target.com/delete-account\" style=\"opacity:0;position:absolute;\"></iframe><br><button style=\"position:absolute;top:120px;\">Click for Prize!</button></div>",
+    "slug": "clickjacking",
+    "category": "websec",
+    "severity": "Medium"
+  },
+  {
+    "id": "browserhijack",
+    "cat": "websec",
+    "name": "Browser Hijacking",
+    "diff": "easy",
+    "summary": "Unauthorized modification of browser settings.",
+    "content": "<h2>Browser Hijacking</h2><p>Malicious modification of browser settings without user consent.</p><h2>Techniques</h2><ul><li>Malicious extensions</li><li>Registry modification</li><li>Chrome Policy injection</li></ul>",
+    "slug": "browser-hijacking",
+    "category": "websec",
+    "severity": "Medium"
+  },
+  {
+    "id": "emailspoof",
+    "cat": "websec",
+    "name": "Email Spoofing",
+    "diff": "easy",
+    "summary": "Forging email sender addresses for phishing.",
+    "content": "<h2>Email Spoofing</h2><p>Creating emails with a forged sender address to impersonate trusted sources.</p><div class=\"cmd\">telnet mail.target.com 25<br>HELO attacker.com<br>MAIL FROM: <ceo@target.com><br>RCPT TO: <employee@target.com><br>DATA<br>Subject: Urgent...<br>.</div>",
+    "slug": "email-spoofing",
+    "category": "websec",
+    "severity": "Medium"
+  },
+  {
+    "id": "bec",
+    "cat": "websec",
+    "name": "Business Email Compromise (BEC)",
+    "diff": "hard",
+    "summary": "CEO fraud and vendor payment redirection via email compromise.",
+    "content": "<h2>BEC</h2><p>$43B+ losses (FBI 2016-2023). CEO fraud, vendor invoice substitution.</p><h2>Defense</h2><ul><li>Multi-person auth for transfers</li><li>Out-of-band verification</li><li>DMARC enforcement (reject)</li></ul>",
+    "slug": "business-email-compromise-bec",
+    "category": "websec",
+    "severity": "Medium"
+  },
+  {
+    "id": "autofill",
+    "cat": "websec",
+    "name": "Form Autofill Injection",
+    "diff": "easy",
+    "summary": "Exploiting browser autofill to steal user data via hidden fields.",
+    "content": "<h2>Form Autofill Injection</h2><p>Hidden form fields that browser autofill populates, silently capturing data.</p><div class=\"cmd\"><input type=\"text\" name=\"email\" style=\"display:none\"><br><input type=\"tel\" name=\"phone\" style=\"display:none\"></div>",
+    "slug": "form-autofill-injection",
+    "category": "websec",
+    "severity": "Medium"
+  }
+]

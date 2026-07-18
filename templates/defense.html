@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BlakTrix Pro v3 - Defense</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+<div class="nav-brand">
+<h2>BlakTrix<span>Pro</span> v3</h2>
+</div>
+<div class="nav-links">
+<a href="{{ url_for('index') }}">Dashboard</a>
+<a href="{{ url_for('lab') }}">Lab</a>
+<a href="{{ url_for('defense') }}" class="active">Defense</a>
+<a href="{{ url_for('logout') }}">Logout</a>
+</div>
+</nav>
+<div class="container">
+<div class="welcome-section">
+<h1>Defense Module</h1>
+<p>Analyze target security posture, check for misconfigurations, and get remediation recommendations.</p>
+</div>
+<div class="defense-grid">
+<div class="defense-card">
+<h3>Security Headers Check</h3>
+<p>Analyze HTTP response headers for security best practices.</p>
+<div class="form-group">
+<label for="def-target">Target Domain/IP</label>
+<input type="text" id="def-target" placeholder="example.com" value="">
+</div>
+<button class="btn btn-primary" onclick="checkDefense()">Run Check</button>
+<div id="defense-result" style="display:none;margin-top:15px;">
+<pre id="defense-output" class="output-display"></pre>
+</div>
+</div>
+<div class="defense-card defense-info">
+<h3>Defense Recommendations</h3>
+<ul class="rec-list">
+<li><strong>X-Frame-Options</strong> - Add DENY to prevent clickjacking</li>
+<li><strong>CSP</strong> - Implement Content Security Policy headers</li>
+<li><strong>HSTS</strong> - Enable Strict-Transport-Security for HTTPS</li>
+<li><strong>XSS Protection</strong> - Set X-XSS-Protection: 1; mode=block</li>
+<li><strong>CORS</strong> - Restrict cross-origin access to trusted domains</li>
+<li><strong>Input Validation</strong> - Sanitize all user inputs server-side</li>
+<li><strong>CSRF Tokens</strong> - Implement anti-CSRF tokens on all forms</li>
+<li><strong>Rate Limiting</strong> - Apply rate limiting on auth endpoints</li>
+</ul>
+</div>
+</div>
+</div>
+<script>
+function checkDefense() {
+    var target = document.getElementById('def-target').value;
+    if (!target) { alert('Enter a target domain/IP'); return; }
+    var output = document.getElementById('defense-output');
+    var resultDiv = document.getElementById('defense-result');
+    resultDiv.style.display = 'block';
+    output.textContent = 'Checking ' + target + '...\n';
+    fetch('{{ url_for('api_defense_check') }}', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({target: target})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data.success) {
+            var r = data.data;
+            var text = '=== Security Header Analysis for ' + target + ' ===\n\n';
+            text += 'Present Headers:\n';
+            if (r.headers.present.length) {
+                r.headers.present.forEach(function(h) { text += '  [+] ' + h + '\n'; });
+            } else {
+                text += '  (none)\n';
+            }
+            text += '\nMissing Headers:\n';
+            if (r.headers.missing.length) {
+                r.headers.missing.forEach(function(h) { text += '  [-] ' + h + '\n'; });
+            } else {
+                text += '  (none - good!)\n';
+            }
+            output.textContent = text;
+        } else {
+            output.textContent += 'Error: ' + (data.error || 'Unknown');
+        }
+    })
+    .catch(function(err) {
+        output.textContent += 'Request failed: ' + err.message;
+    });
+}
+</script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
