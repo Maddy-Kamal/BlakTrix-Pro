@@ -181,4 +181,4 @@ a:hover { color: var(--accent-dim); }
 .output-display {
     background: #0a0e14; border: 1px solid var(--border); border-radius: var(--radius);
     padding: 16px; font-family: var(--mono); font-size: 13px; line-height: 1.5;
-    color: var(--accent); min-height:
+    color: var(--accent); min-height: 200px;
