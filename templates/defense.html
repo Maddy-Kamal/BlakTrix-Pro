@@ -14,7 +14,9 @@
 <div class="nav-links">
 <a href="{{ url_for('index') }}">Dashboard</a>
 <a href="{{ url_for('lab') }}">Lab</a>
+<a href="{{ url_for('monitor') }}">Monitor</a>
 <a href="{{ url_for('defense') }}" class="active">Defense</a>
+<a href="{{ url_for('phishing') }}">Phishing</a>
 <a href="{{ url_for('logout') }}">Logout</a>
 </div>
 </nav>
@@ -71,13 +73,13 @@ function checkDefense() {
             var text = '=== Security Header Analysis for ' + target + ' ===\n\n';
             text += 'Present Headers:\n';
             if (r.headers.present.length) {
-                r.headers.present.forEach(function(h) { text += '  [+] ' + h + '\n'; });
+                r.headers.present.forEach(function(h) { text += '  [+] ' + h.name + ' - ' + h.desc + '\n'; });
             } else {
                 text += '  (none)\n';
             }
             text += '\nMissing Headers:\n';
             if (r.headers.missing.length) {
-                r.headers.missing.forEach(function(h) { text += '  [-] ' + h + '\n'; });
+                r.headers.missing.forEach(function(h) { text += '  [-] ' + h.name + ' - ' + h.desc + '\n'; });
             } else {
                 text += '  (none - good!)\n';
             }
@@ -94,4 +96,6 @@ function checkDefense() {
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>
+
+
 

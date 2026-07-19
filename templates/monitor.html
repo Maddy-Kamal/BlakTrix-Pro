@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BlakTrix Pro v3 - Process Monitor</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+<div class="nav-brand">
+<h2>BlakTrix<span>Pro</span> v3</h2>
+</div>
+<div class="nav-links">
+<a href="{{ url_for('index') }}">Dashboard</a>
+<a href="{{ url_for('lab') }}">Lab</a>
+<a href="{{ url_for('monitor') }}" class="active">Monitor</a>
+<a href="{{ url_for('defense') }}">Defense</a>
+<a href="{{ url_for('logout') }}">Logout</a>
+</div>
+</nav>
+<div class="container">
+<div class="welcome-section">
+<h1>Process Monitor</h1>
+<p>Live system monitoring — CPU, memory, disk usage, and active processes. <span id="last-update" style="color:var(--text-muted);font-size:12px;"></span></p>
+</div>
+<div class="monitor-grid">
+<div class="monitor-card">
+<h3>CPU Usage</h3>
+<div id="cpu-stats">
+<div class="metric-row"><span class="metric-label">Usage</span><span class="metric-value" id="cpu-percent">0%</span></div>
+<div class="stat-bar"><div class="stat-bar-fill" id="cpu-bar" style="width:0%"></div></div>
+<div class="metric-row"><span class="metric-label">Cores</span><span class="metric-value" id="cpu-cores">-</span></div>
+<div class="metric-row"><span class="metric-label">Frequency</span><span class="metric-value" id="cpu-freq">-</span></div>
+</div>
+</div>
+<div class="monitor-card">
+<h3>Memory Usage</h3>
+<div id="mem-stats">
+<div class="metric-row"><span class="metric-label">Usage</span><span class="metric-value" id="mem-percent">0%</span></div>
+<div class="stat-bar"><div class="stat-bar-fill" id="mem-bar" style="width:0%"></div></div>
+<div class="metric-row"><span class="metric-label">Used</span><span class="metric-value" id="mem-used">-</span></div>
+<div class="metric-row"><span class="metric-label">Available</span><span class="metric-value" id="mem-avail">-</span></div>
+<div class="metric-row"><span class="metric-label">Total</span><span class="metric-value" id="mem-total">-</span></div>
+</div>
+</div>
+<div class="monitor-card">
+<h3>Disk Usage</h3>
+<div id="disk-stats">
+<div class="metric-row"><span class="metric-label">Usage</span><span class="metric-value" id="disk-percent">0%</span></div>
+<div class="stat-bar"><div class="stat-bar-fill" id="disk-bar" style="width:0%"></div></div>
+<div class="metric-row"><span class="metric-label">Used</span><span class="metric-value" id="disk-used">-</span></div>
+<div class="metric-row"><span class="metric-label">Free</span><span class="metric-value" id="disk-free">-</span></div>
+<div class="metric-row"><span class="metric-label">Total</span><span class="metric-value" id="disk-total">-</span></div>
+</div>
+</div>
+<div class="monitor-card">
+<h3>System Info</h3>
+<div id="sys-stats">
+<div class="metric-row"><span class="metric-label">Uptime</span><span class="metric-value" id="sys-uptime">-</span></div>
+<div class="metric-row"><span class="metric-label">Platform</span><span class="metric-value" id="sys-platform" style="font-size:12px;">-</span></div>
+</div>
+</div>
+</div>
+<div class="output-section" style="margin-top:30px;">
+<h3>Top Processes (by CPU)</h3>
+<div style="overflow-x:auto;">
+<table class="proc-table">
+<thead>
+<tr><th>PID</th><th>Name</th><th>CPU%</th><th>Memory%</th><th>Status</th></tr>
+</thead>
+<tbody id="proc-table-body">
+<tr><td colspan="5" style="color:var(--text-muted);text-align:center;">Loading...</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<script>
+function bytesToStr(bytes) {
+    if (!bytes || bytes === 0) return '0 B';
+    var units = ['B','KB','MB','GB','TB'];
+    var i = Math.floor(Math.log(bytes) / Math.log(1024));
+    return (bytes / Math.pow(1024, i)).toFixed(1) + ' ' + units[i];
+}
+
+function fetchMonitor() {
+    fetch('/api/monitor/system')
+    .then(function(r) { return r.json(); })
+    .then(function(resp) {
+        if (!resp.success) return;
+        var d = resp.data;
+        var cpu = d.cpu || {};
+        var mem = d.memory || {};
+        var disk = d.disk || {};
+
+        // CPU
+        var cpuPct = cpu.percent !== undefined ? cpu.percent : 0;
+        document.getElementById('cpu-percent').textContent = cpuPct.toFixed(1) + '%';
+        document.getElementById('cpu-bar').style.width = cpuPct + '%';
+        document.getElementById('cpu-bar').className = 'stat-bar-fill' + (cpuPct > 90 ? ' danger' : cpuPct > 70 ? ' warning' : '');
+        document.getElementById('cpu-cores').textContent = cpu.count || '-';
+        document.getElementById('cpu-freq').textContent = cpu.freq && cpu.freq.current ? (cpu.freq.current / 1000).toFixed(2) + ' GHz' : '-';
+
+        // Memory
+        var memPct = mem.percent !== undefined ? mem.percent : 0;
+        document.getElementById('mem-percent').textContent = memPct.toFixed(1) + '%';
+        document.getElementById('mem-bar').style.width = memPct + '%';
+        document.getElementById('mem-bar').className = 'stat-bar-fill' + (memPct > 90 ? ' danger' : memPct > 75 ? ' warning' : '');
+        document.getElementById('mem-used').textContent = bytesToStr(mem.used);
+        document.getElementById('mem-avail').textContent = bytesToStr(mem.available);
+        document.getElementById('mem-total').textContent = bytesToStr(mem.total);
+
+        // Disk
+        var diskPct = disk.percent !== undefined ? disk.percent : 0;
+        document.getElementById('disk-percent').textContent = diskPct.toFixed(1) + '%';
+        document.getElementById('disk-bar').style.width = diskPct + '%';
+        document.getElementById('disk-bar').className = 'stat-bar-fill' + (diskPct > 90 ? ' danger' : diskPct > 75 ? ' warning' : '');
+        document.getElementById('disk-used').textContent = bytesToStr(disk.used);
+        document.getElementById('disk-free').textContent = bytesToStr(disk.free);
+        document.getElementById('disk-total').textContent = bytesToStr(disk.total);
+
+        // System
+        document.getElementById('sys-uptime').textContent = d.uptime || '-';
+        document.getElementById('sys-platform').textContent = d.platform || '-';
+
+        // Processes
+        var tbody = document.getElementById('proc-table-body');
+        if (d.processes && d.processes.length) {
+            tbody.innerHTML = '';
+            d.processes.forEach(function(p) {
+                var tr = document.createElement('tr');
+                tr.innerHTML = '<td>' + (p.pid || '-') + '</td><td>' + (p.name || '') + '</td>'
+                    + '<td>' + ((p.cpu_percent || 0).toFixed(1)) + '%</td>'
+                    + '<td>' + ((p.memory_percent || 0).toFixed(1)) + '%</td>'
+                    + '<td>' + (p.status || '') + '</td>';
+                tbody.appendChild(tr);
+            });
+        } else {
+            tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted);text-align:center;">No process data (psutil not available)</td></tr>';
+        }
+
+        document.getElementById('last-update').textContent = 'Updated ' + new Date().toLocaleTimeString();
+    })
+    .catch(function(err) {
+        console.error('Monitor error:', err);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    fetchMonitor();
+    setInterval(fetchMonitor, 3000);
+});
+</script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

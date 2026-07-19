@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BlakTrix Pro v3 - Phishing Module</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<nav class="navbar">
+<div class="nav-brand">
+<h2>BlakTrix<span>Pro</span> v3</h2>
+</div>
+<div class="nav-links">
+<a href="{{ url_for('index') }}">Dashboard</a>
+<a href="{{ url_for('lab') }}">Lab</a>
+<a href="{{ url_for('monitor') }}">Monitor</a>
+<a href="{{ url_for('defense') }}">Defense</a>
+<a href="{{ url_for('phishing') }}" class="active">Phishing</a>
+<a href="{{ url_for('logout') }}">Logout</a>
+</div>
+</nav>
+<div class="container">
+<div class="welcome-section">
+<h1>Phishing Module</h1>
+<p>Simulate phishing campaigns, track credential captures, and analyze campaign effectiveness.</p>
+</div>
+<div class="phishing-grid">
+<div class="phishing-card">
+<h3>Create Campaign</h3>
+<div class="form-group">
+<label for="camp-name">Campaign Name</label>
+<input type="text" id="camp-name" placeholder="e.g., Q3 Credential Harvest" value="">
+</div>
+<div class="form-group">
+<label for="camp-target">Target URL (Phishing Page)</label>
+<input type="text" id="camp-target" placeholder="http://evil.com/login" value="">
+</div>
+<div class="form-group">
+<label for="camp-redirect">Redirect After Capture</label>
+<input type="text" id="camp-redirect" placeholder="http://legit-site.com/dashboard" value="">
+</div>
+<div class="form-group">
+<label for="camp-template">Template Style</label>
+<select id="camp-template">
+<option value="login">Login Page</option>
+<option value="outlook">Outlook Web</option>
+<option value="google">Google Sign-In</option>
+<option value="custom">Custom</option>
+</select>
+</div>
+<button class="btn btn-primary" onclick="createCampaign()">Launch Campaign</button>
+</div>
+<div class="phishing-card">
+<h3>Campaign Stats</h3>
+<div id="campaign-stats">
+<p style="color:var(--text-muted);">No active campaigns. Create one to begin.</p>
+</div>
+</div>
+</div>
+<div class="output-section" style="margin-top:30px;">
+<h3>Credential Captures <span id="capture-count" style="color:var(--text-muted);font-size:13px;"></span></h3>
+<div id="captures-list" style="margin-top:10px;">
+<p style="color:var(--text-muted);">No captures yet.</p>
+</div>
+</div>
+</div>
+<script>
+function createCampaign() {
+    var name = document.getElementById('camp-name').value || 'Campaign ' + Date.now();
+    var target = document.getElementById('camp-target').value || 'http://example.com/login';
+    var redirect = document.getElementById('camp-redirect').value || 'http://example.com/dashboard';
+    var template = document.getElementById('camp-template').value;
+
+    fetch('/api/phishing/create', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({name: name, target_url: target, redirect_url: redirect, template: template})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data.success) {
+            refreshPhishing();
+            document.getElementById('camp-name').value = '';
+            document.getElementById('camp-target').value = '';
+            document.getElementById('camp-redirect').value = '';
+        }
+    })
+    .catch(function(err) { console.error(err); });
+}
+
+function refreshPhishing() {
+    fetch('/api/phishing/campaigns')
+    .then(function(r) { return r.json(); })
+    .then(function(resp) {
+        if (!resp.success) return;
+        var campaigns = resp.data || [];
+        var statsDiv = document.getElementById('campaign-stats');
+        if (!campaigns.length) {
+            statsDiv.innerHTML = '<p style="color:var(--text-muted);">No active campaigns.</p>';
+            return;
+        }
+        statsDiv.innerHTML = '';
+        campaigns.forEach(function(c) {
+            var item = document.createElement('div');
+            item.className = 'campaign-item';
+            item.innerHTML = '<h4>' + c.name + ' <span style="font-size:11px;color:var(--accent);">[' + c.status + ']</span></h4>'
+                + '<div class="campaign-stats">'
+                + '<span>Sent: ' + (c.sent || 0) + '</span>'
+                + '<span>Opened: ' + (c.opened || 0) + '</span>'
+                + '<span>Clicked: ' + (c.clicked || 0) + '</span>'
+                + '<span>Captured: ' + (c.submitted || 0) + '</span>'
+                + '</div>'
+                + '<div style="margin-top:8px;font-size:11px;color:var(--text-muted);">'
+                + 'Target: ' + c.target_url + ' | Template: ' + c.template
+                + '</div>'
+                + '<div style="margin-top:6px;display:flex;gap:8px;">'
+                + '<button class="btn" style="padding:4px 10px;font-size:11px;background:var(--bg-hover);color:var(--text-secondary);" onclick="simTrack(\'' + c.id + '\',\'sent\')">+1 Sent</button>'
+                + '<button class="btn" style="padding:4px 10px;font-size:11px;background:var(--bg-hover);color:var(--text-secondary);" onclick="simTrack(\'' + c.id + '\',\'opened\')">+1 Opened</button>'
+                + '<button class="btn" style="padding:4px 10px;font-size:11px;background:var(--bg-hover);color:var(--text-secondary);" onclick="simTrack(\'' + c.id + '\',\'clicked\')">+1 Clicked</button>'
+                + '<button class="btn" style="padding:4px 10px;font-size:11px;background:var(--bg-hover);color:var(--text-secondary);" onclick="simCapture(\'' + c.id + '\')">Sim Capture</button>'
+                + '</div>';
+            statsDiv.appendChild(item);
+        });
+    });
+
+    fetch('/api/phishing/captures')
+    .then(function(r) { return r.json(); })
+    .then(function(resp) {
+        if (!resp.success) return;
+        var captures = resp.data || [];
+        document.getElementById('capture-count').textContent = '(' + captures.length + ' total)';
+        var listDiv = document.getElementById('captures-list');
+        if (!captures.length) {
+            listDiv.innerHTML = '<p style="color:var(--text-muted);">No captures yet.</p>';
+            return;
+        }
+        listDiv.innerHTML = '';
+        captures.slice().reverse().forEach(function(cap) {
+            var div = document.createElement('div');
+            div.className = 'campaign-item';
+            div.style.padding = '10px';
+            div.innerHTML = '<div style="display:flex;justify-content:space-between;font-size:13px;">'
+                + '<span><strong>User:</strong> ' + cap.username + ' | <strong>Pass:</strong> ' + cap.password + '</span>'
+                + '<span style="color:var(--text-muted);font-size:11px;">' + cap.timestamp + '</span>'
+                + '</div>'
+                + '<div style="font-size:11px;color:var(--text-muted);margin-top:4px;">'
+                + 'IP: ' + cap.ip + ' | Campaign: ' + cap.campaign_id
+                + '</div>';
+            listDiv.appendChild(div);
+        });
+    });
+}
+
+function simTrack(campaignId, event) {
+    fetch('/api/phishing/track', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({campaign_id: campaignId, event: event})
+    })
+    .then(function() { refreshPhishing(); })
+    .catch(function(err) { console.error(err); });
+}
+
+function simCapture(campaignId) {
+    var user = 'user' + Math.floor(Math.random() * 1000);
+    var pass = 'P@ss' + Math.floor(Math.random() * 10000);
+    fetch('/api/phishing/capture', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({campaign_id: campaignId, username: user, password: pass})
+    })
+    .then(function() { refreshPhishing(); })
+    .catch(function(err) { console.error(err); });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    refreshPhishing();
+    setInterval(refreshPhishing, 5000);
+});
+</script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

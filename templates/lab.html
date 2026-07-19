@@ -14,7 +14,9 @@
 <div class="nav-links">
 <a href="{{ url_for('index') }}">Dashboard</a>
 <a href="{{ url_for('lab') }}" class="active">Lab</a>
+<a href="{{ url_for('monitor') }}">Monitor</a>
 <a href="{{ url_for('defense') }}">Defense</a>
+<a href="{{ url_for('phishing') }}">Phishing</a>
 <a href="{{ url_for('logout') }}">Logout</a>
 </div>
 </nav>
@@ -121,4 +123,5 @@ function executeLab() {
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>
+
 
